@@ -3197,9 +3197,7 @@ header {
   padding-left: max(16px, calc((100% - 560px) / 2 + 16px));
   padding-right: max(16px, calc((100% - 560px) / 2 + 16px));
   padding-bottom: 6px;
-  background: rgba(20, 20, 24, .45);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: none;
 }
 
 /* ARTWORK は、サムネでも絵が見切れないように全体を小さく見せる */
@@ -3208,10 +3206,6 @@ header {
   background: rgba(0, 0, 0, .35);
 }
 
-/* 白い文字が雲に重なっても読めるように、黒いドットのふちどり */
-body[class*="w-"] {
-  text-shadow: 1px 0 0 currentColor, -1px 0 0 #111, 2px 0 0 #111, 0 -1px 0 #111, 0 1px 0 #111, 1px 1px 0 #111, 2px 2px 0 #111;
-}
 
 /* 作品ページのタイトル（リンクのとき）：見た目は普通のタイトルのまま、触れると色が変わる */
 .wd-title-link,
