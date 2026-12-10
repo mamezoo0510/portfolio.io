@@ -296,10 +296,17 @@
     } catch (e) { return done(); }
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H; cv.className = 'tw-cv';
-    cv.style.left = img.offsetLeft + 'px';
-    cv.style.top = img.offsetTop + 'px';
-    cv.style.width = img.offsetWidth + 'px';
-    cv.style.height = img.offsetHeight + 'px';
+    // object-fit: contain（ARTWORK）のときは、絵が実際に見えている部分にだけ重ねる
+    var bx = img.offsetLeft, by = img.offsetTop, bw = img.offsetWidth, bh = img.offsetHeight;
+    if (getComputedStyle(img).objectFit === 'contain') {
+      var r = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+      var cw = img.naturalWidth * r, ch = img.naturalHeight * r;
+      bx += (bw - cw) / 2; by += (bh - ch) / 2; bw = cw; bh = ch;
+    }
+    cv.style.left = bx + 'px';
+    cv.style.top = by + 'px';
+    cv.style.width = bw + 'px';
+    cv.style.height = bh + 'px';
     img.parentNode.appendChild(cv);
     var ctx = cv.getContext('2d'), out = ctx.createImageData(W, H), od = out.data;
     var cx = W / 2, cy = H / 2, R = Math.hypot(cx, cy), F = 14, f = 0;

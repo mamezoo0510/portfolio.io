@@ -13,7 +13,7 @@ layout: default
 {%- assign t = site.work_types | where: "value", page.type | first -%}
 <div id="work-detail">
   <div class="wd-head">
-    <h1 class="wd-title"><span class="mq">{% if page.link and page.link != "" %}<a class="wd-title-link" href="{{ page.link }}" target="_blank" rel="noopener">{{ page.title }}<span class="wd-out">↗</span></a>{% else %}{{ page.title }}{% endif %}</span></h1>
+    <h1 class="wd-title"><span class="mq">{% if page.link and page.link != "" %}<a class="wd-title-link" href="{{ page.link }}" target="_blank" rel="noopener">{{ page.title }}</a>{% else %}{{ page.title }}{% endif %}</span></h1>
     <p class="wd-meta">{{ page.year }}{% if t %}　{{ t.label }}{% endif %}</p>
   </div>
 
@@ -63,7 +63,7 @@ layout: default
     {%- assign oi = i | plus: k | modulo: n -%}
     {%- assign o = all[oi] -%}
     {%- assign ot = site.work_types | where: "value", o.type | first -%}
-    <a class="gallery-item" href="{{ o.url | relative_url }}"><img src="{{ o.thumbnail | relative_url }}" alt="" loading="lazy" /><span class="gi-t">{{ o.title }}</span><span class="gi-m">{{ o.year }}{% if ot %}　{{ ot.label }}{% endif %}</span></a>
+    <a class="gallery-item" href="{{ o.url | relative_url }}" data-type="{{ o.type }}"><img src="{{ o.thumbnail | relative_url }}" alt="" loading="lazy" /><span class="gi-t">{{ o.title }}</span><span class="gi-m">{{ o.year }}{% if ot %}　{{ ot.label }}{% endif %}</span></a>
     {%- endif -%}
     {%- endfor -%}
   </div>

@@ -2798,15 +2798,6 @@ body.w-ame .kumo-cl {
 }
 
 /* -------------------------------------------------
-   PCでもスマホと同じ見せ方：画面のまん中に、スマホ幅の1列で並べる
----------------------------------------------------*/
-body {
-  max-width: 560px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* -------------------------------------------------
    作品ページ（作り直し）
    ・雲の矢印と全画面ボタンは、動画の外（下）に並べる
    ・ARTWORK は映像用の枠にしないで、絵の全体が見えるように
@@ -3160,4 +3151,78 @@ body {
   .tv-room .tv-wrap {
     grid-column: 1 / -1;
   }
+}
+
+/* -------------------------------------------------
+   PCの見せ方（スマホと同じ並び）
+   ・F3ATUR3D・作品ページ・A60UT は、まん中にスマホ幅の1列
+   ・GALL3RY は、PCでは横に3つ〜4つ並べる
+---------------------------------------------------*/
+#works-container,
+#work-detail,
+#vhs,
+#back-btn,
+#footer {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+#category-bar,
+#gallery-grid {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+@media (min-width: 760px) {
+  #gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  #gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 上のメニューは、スクロールしてもいつも上に（固定） */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-left: max(16px, calc((100% - 560px) / 2 + 16px));
+  padding-right: max(16px, calc((100% - 560px) / 2 + 16px));
+  padding-bottom: 6px;
+  background: rgba(20, 20, 24, .45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* ARTWORK は、サムネでも絵が見切れないように全体を小さく見せる */
+.gallery-item[data-type="ARTWORK"] img {
+  object-fit: contain;
+  background: rgba(0, 0, 0, .35);
+}
+
+/* 白い文字が雲に重なっても読めるように、黒いドットのふちどり */
+body[class*="w-"] {
+  text-shadow: 1px 0 0 currentColor, -1px 0 0 #111, 2px 0 0 #111, 0 -1px 0 #111, 0 1px 0 #111, 1px 1px 0 #111, 2px 2px 0 #111;
+}
+
+/* 作品ページのタイトル（リンクのとき）：見た目は普通のタイトルのまま、触れると色が変わる */
+.wd-title-link,
+.wd-title-link:visited {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.wd-title-link:hover,
+.wd-title-link:active,
+.wd-title-link:focus-visible {
+  color: #ffe14d;
 }
