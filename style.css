@@ -71,7 +71,7 @@ header .nav-link {
   display: block;
 }
 
-@media (max-width: 600px) {
+@media all {
   .work-item img {
     width: 100%;
   }
@@ -131,13 +131,13 @@ header .nav-link {
   display: block;
 }
 
-@media (max-width: 1000px) {
+@media all {
   #gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 600px) {
+@media all {
   #gallery-grid {
     grid-template-columns: 1fr;
   }
@@ -332,7 +332,7 @@ header {
 }
 
 /* スマホ */
-@media (max-width: 600px) {
+@media all {
   header {
     display: flex;
     flex-wrap: wrap;
@@ -1032,7 +1032,7 @@ button,
   margin: 0 auto 40px;
 }
 
-@media (max-width: 700px) {
+@media all {
   .viewer {
     grid-template-columns: minmax(0, 1fr);
     position: relative;
@@ -1336,7 +1336,7 @@ button,
   margin: 0 76px 10px;
 }
 
-@media (max-width: 700px) {
+@media all {
   .vw-arrow,
   .vw-arrow:hover {
     width: 52px;
@@ -1359,7 +1359,7 @@ button,
   margin-right: 76px;
 }
 
-@media (max-width: 700px) {
+@media all {
   .viewer {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1440,7 +1440,7 @@ button,
 }
 
 /* F3ATUR3D：作品を左・右・左・右と交互に置く（スマホは今まで通り縦1列） */
-@media (min-width: 601px) {
+@media not all {
   .work-item {
     display: block;
   }
@@ -1582,7 +1582,7 @@ button,
   50% { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2236%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2215%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2212%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2215%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2218%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2215%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%2218%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23d9a800%22/%3E%3Crect%20x%3D%2221%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23d9a800%22/%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%231a1a1a%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%226%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%223%22%20y%3D%2218%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23d23b3b%22/%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%229%22%20y%3D%2218%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2218%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2218%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%220%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23d23b3b%22/%3E%3Crect%20x%3D%223%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23d23b3b%22/%3E%3Crect%20x%3D%226%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%229%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2221%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%220%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23d23b3b%22/%3E%3Crect%20x%3D%223%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23d23b3b%22/%3E%3Crect%20x%3D%226%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%229%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2224%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%234f7fd9%22/%3E%3Crect%20x%3D%226%22%20y%3D%2227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b3a66%22/%3E%3Crect%20x%3D%229%22%20y%3D%2227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b3a66%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b3a66%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b3a66%22/%3E%3Crect%20x%3D%229%22%20y%3D%2230%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2230%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f1c79b%22/%3E%3Crect%20x%3D%226%22%20y%3D%2233%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23111%22/%3E%3Crect%20x%3D%229%22%20y%3D%2233%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23111%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2233%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23111%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2233%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23111%22/%3E%3C/svg%3E"); }
 }
 
-@media (max-width: 700px) {
+@media all {
   .yuyake {
     margin-left: 0;
     margin-right: 0;
@@ -1605,7 +1605,7 @@ button,
   filter: url(#uneune);
 }
 
-@media (max-width: 700px) {
+@media all {
   .vw-track,
   .vw-frame {
     grid-area: 1 / 1;
@@ -2079,7 +2079,7 @@ body.w-ame .kumo-cl {
   animation: none;
 }
 
-@media (max-width: 600px) {
+@media all {
   .img-wrap {
     width: 100%;
   }
@@ -2708,7 +2708,7 @@ body.w-ame .kumo-cl {
   100% { transform: rotate(0) translate(0, 0); }
 }
 
-@media (max-width: 700px) {
+@media all {
   .tv-room {
     grid-template-columns: minmax(0, 1fr) 90px;
   }
@@ -2740,7 +2740,7 @@ body.w-ame .kumo-cl {
   white-space: nowrap;
 }
 
-@media (max-width: 700px) {
+@media all {
   .tv-room {
     grid-template-columns: minmax(0, 1fr) 84px;
     align-items: start;
@@ -2795,4 +2795,369 @@ body.w-ame .kumo-cl {
 
 .gallery-item:hover .img-wrap img {
   animation: none;
+}
+
+/* -------------------------------------------------
+   PCでもスマホと同じ見せ方：画面のまん中に、スマホ幅の1列で並べる
+---------------------------------------------------*/
+body {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* -------------------------------------------------
+   作品ページ（作り直し）
+   ・雲の矢印と全画面ボタンは、動画の外（下）に並べる
+   ・ARTWORK は映像用の枠にしないで、絵の全体が見えるように
+   ・タイトルは1行。入りきらないときは横に流れる
+---------------------------------------------------*/
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+}
+
+.vw-track,
+.vw-frame {
+  grid-area: 1 / 1;
+}
+
+.vw-ctrl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 0;
+}
+
+.vw-ctrl .vw-arrow,
+.vw-ctrl .vw-arrow:hover {
+  position: static;
+  margin: 0;
+  width: 64px;
+  height: 36px;
+  background-color: transparent;
+}
+
+.vw-full {
+  background: none;
+  border: 2px solid #e8e8e8;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 14px;
+}
+
+.vw-full:hover {
+  background: #ffe14d;
+  border-color: #ffe14d;
+  color: #222;
+  text-shadow: none;
+}
+
+.vw-slide img:fullscreen,
+.vw-slide iframe:fullscreen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.viewer.is-art .vw-track {
+  aspect-ratio: auto;
+  align-items: center;
+  background: rgba(0, 0, 0, .25);
+}
+
+.viewer.is-art .vw-slide {
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.viewer.is-art .vw-slide img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+}
+
+.wd-head {
+  display: block;
+  margin: 8px 0 12px;
+}
+
+.wd-title {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  font-size: 24px;
+}
+
+.wd-title .mq {
+  display: inline-block;
+}
+
+.wd-title.nagare .mq {
+  animation: mq var(--mq-dur, 12s) linear infinite;
+}
+
+.wd-title .mq-a {
+  display: inline-block;
+  padding-right: 3em;
+}
+
+@keyframes mq {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.wd-nav {
+  margin: 0 0 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-title.nagare .mq { animation: none; }
+  .wd-title { white-space: normal; }
+}
+
+/* 小鳥：作品が出るとき、雲と一緒に飛んでいく（パタパタ） */
+.tori {
+  position: absolute;
+  left: 100%;
+  z-index: 4;
+  width: 33px;
+  height: 21px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2233%22%20height%3D%2221%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2227%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f2a23a%22/%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3C/svg%3E") no-repeat;
+  animation-name: tori-go, tori-pata;
+  animation-timing-function: steps(28), steps(1);
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none;
+}
+
+@keyframes tori-go {
+  0% { left: 100%; transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+  99% { left: -40px; transform: translateY(4px); opacity: 1; }
+  100% { left: -40px; opacity: 0; }
+}
+
+@keyframes tori-pata {
+  0% { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2233%22%20height%3D%2221%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%223%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%226%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2227%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f2a23a%22/%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3C/svg%3E"); }
+  50% { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2233%22%20height%3D%2221%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2227%22%20y%3D%229%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23f2a23a%22/%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%220%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%223%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2215%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%220%22%20y%3D%2218%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2218%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%232b2b2b%22/%3E%3C/svg%3E"); }
+}
+
+.kumo > .tori {
+  opacity: 1;
+}
+
+/* 最初の表示で、雲より先に画像が一瞬見えてしまわないように */
+.js-kumo:not(.kumo-ready) .work-item > *,
+.js-kumo:not(.kumo-ready) .gallery-item > * {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tori { display: none; }
+  .js-kumo:not(.kumo-ready) .work-item > *,
+  .js-kumo:not(.kumo-ready) .gallery-item > * { opacity: 1; }
+}
+
+/* =================================================
+   ドット絵にする：テープ・デッキ・テレビ・カーテンの部屋
+================================================= */
+.tape {
+  width: calc(50% - 10px);
+  max-width: 220px;
+  height: auto;
+  aspect-ratio: 200 / 116;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAdCAYAAADoxT9SAAABTklEQVR42mNkZWX9zzAMAAsDAwODoaHhkPbE+fPnIR5hYGBgePbsGYOdnR3DoUOHhoTj0d3Kgix56NAhhm3y8nC+0pZlg9YjGrrWKHwmhmECRj0y6pFRj4x6ZAjW7MiAfVoTnP300Z2h6xFn7/jRpDXqEVokLVzg5cuXA+JAcXFx6nqEgYGBgZ2dHau4n54Yw6ZLr8hyKD69P3/+pH6M4HIEOptYD1Gil6p5BNkhDAoW2MVpoJcmMcLAwMDQt+4YnF0UZEU3vVSJEXjIQUNTVlYWhY8vZCnRS3WPwNPygxMMDAwMDI8fP0bh40vrlOiladIqCrKChCbUIaSEKja9dM/sKCGH5BBiQpQSvTSJEZjF6HUBKZ6hpA4i2yO4KqjVpx+T7QBK9OL0CL5xLWKbCgwDNK7FyMrK+t/Q0JDh2bNnQ7bB+PLlS4hHhkPrFwBL/YQBUFeDtAAAAABJRU5ErkJggg==") no-repeat 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  box-shadow: none;
+  filter: drop-shadow(6px 6px 0 #0b0b0b);
+}
+
+.tape:hover,
+.tape:focus-visible {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAdCAYAAADoxT9SAAABRUlEQVR42mP8/9D3P8MwACwMDAwM5qEvh7QnTq4Wh3iEgYGB4dmzZwx2dnYMhw4dGhKOR3UrkkcYGBgYDh06xLBNXh7OV9qybNB6REPXGoXPxDBMwKhHRj0y6pFRjwzBmh0ZsE9rgrOfProzdD3i7B0/mrRGPUKLpIULvHw5MC1kcXFx6nqEgYGBgZ2dHau4n54Yw6ZLr8hyKD69P3/+pH6M4HIEOptYD1Gil6p5BNkhDAoW2MVpoJcmMcLAwMDQt+4YnF0UZEU3vVSJEXjIQUNTVlYWhY8vZCnRS3WPwNPygxMMDAwMDI8fP0bh40vrlOiladIqCrKChCbUIaSEKja9dM/sKCGH5BBiQpQSvTSJEZjF6HUBKZ6hpA4i2yO4KqjVpx+T7QBK9OL0CL5xLWKbCgwDMq6FlkeGyuAcNrcyDpexXwAvgIXTbHWq+AAAAABJRU5ErkJggg==");
+  box-shadow: none;
+}
+
+.tape-label {
+  left: 14%;
+  right: 8%;
+  top: 10%;
+  height: 28%;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+}
+
+.tape-label b {
+  font-size: 18px;
+}
+
+.tape-win {
+  display: none;
+}
+
+#vcr-load .deck {
+  left: 20px;
+  right: auto;
+  width: 280px;
+  height: 132px;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAAAhCAYAAABk391mAAAAuklEQVR42u3ZsQ6DIBSF4WvTOzWdusFzwPvP8BywOTVltVtjakEHE2L9z0Q0Dn65RyMOqjoJWeQqIuKcQ2KWGKNcYGhMTEoJia8wMVthSimnXTMxVAkYYIABBphDZVDVyRiDxCw5ZyaGKgEDDDDAAAMMMMDIiTbD5xlvz9WLHq979Zy1tsuN1Db0vfefdQihemwVRnb4J9Mje3/vUaWtVfq3/KpKrT5NmNbzo8dI81YCBhg5/NYmDMu8AYXLXX2ei8G6AAAAAElFTkSuQmCC") no-repeat 0 0 / 280px 132px;
+  image-rendering: pixelated;
+  box-shadow: none;
+}
+
+#vcr-load .deck::before {
+  display: none;
+}
+
+#vcr-load .deck .led {
+  left: 16px;
+  right: auto;
+  top: 96px;
+  width: 36px;
+  height: 16px;
+}
+
+#vcr-load .deck .disp {
+  left: 16px;
+  top: 30px;
+}
+
+#vcr-load .tape-obj {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAXCAYAAAB50g0VAAAA1ElEQVR42mNkZWX9zzCIAQsDAwODoaHhoHTc+fPnIQ589uwZAwMDA8M2eXkGBgYGBqUtywbUYRq61nA2E8MgB6MOHHXgqAMJAEZWVtb/4uLig9JxL1++HI1i6lR1hIKZloBQ8mIhxhB2dnYMMT89MYZNl14R5Qhcan/+/El5CGKzDJ2Ny6GkqKV6Guxbd4wmailyICwUYBbCaOSQIkct1RwIi56iICsUGlu0kaKWJlEMs5DaainOJLAQICYXk6KW7KpuIMvBly9fEg7Bga6nGQd7rw4ARr1SaKPjjeEAAAAASUVORK5CYII=") no-repeat 0 0 / 160px 92px;
+  image-rendering: pixelated;
+  box-shadow: none;
+}
+
+#vcr-load .tape-obj span {
+  left: 20px;
+  right: 12px;
+  top: 8px;
+  height: 28px;
+  background: none;
+  border: 0;
+}
+
+#neko .heya {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAuCAYAAAB04nriAAABuUlEQVR42u1ZO04DMRCdjOztVgoSoqFEETRBQqQiN+AAHII7bLV34BAcIDdITY1ooQoCxHbZIhRokbOfeMbxBnvtqTaSR/HzzPO8GY9mlxebREqg2Loswfe1qHNel+Xf9xDWYgggWwEPGaS6FkMAqa4VVNKrTlfnp+CCPT2/kfa7k8OcU3TBuFEX1JNp+4Oj+0ejTX4+3Fnxp+5XxYa2ueN61LEvkPlk4WRqCy7pOUCr7+zlVu83T7d+Z8uCpaSoqS1MnGxbPk8bAKsD2AWcy1/r0rIrjXXp3QYqWxakKB9cWm5tsiN1KSl9qNKEvt7E3NRuXFq2+FtFM58seo+syYWGfdXf/wBL2e/o5nq64UbSJS3NHQjgPl2Ib/xNpPzlsEk9c0VLcwUJhqCfOwEPvTUEADekZZem1iktEyoKU/72BVYF2aax920o0CX+1sFRwUZpaXtq6YN1BRBDGe0EO7UMTlo2mgdK/XV1EE/RC4JTz1wBWj/4etdkbWq5+vj2ujQlUgL6XH9NLjSWtHxdFV69+scH8fggHsKD+OzsBEIyAQDw/qVvw47H6SDWIQRmEXAEHAFHwF7ZD3s3vyPd0zc9AAAAAElFTkSuQmCC") no-repeat 0 0 / 300px 230px;
+  image-rendering: pixelated;
+}
+
+#neko .heya .mado,
+#neko .heya .yuka {
+  display: none;
+}
+
+#neko .heya .kt {
+  top: 20px;
+  width: 60px;
+  height: 170px;
+  border: 0;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAARUlEQVR42mPsyvL4z0ACYHz/5Axcw72b5xiU1I0YsPEFZUwYGRgYGJgYSASjGkY1jGoY1TCqYRBoYLl38xyKACE+yTYAAEZlFA/w5JU6AAAAAElFTkSuQmCC") no-repeat 0 0 / 60px 170px;
+  image-rendering: pixelated;
+  transform: none;
+  animation: kt-pix 1.6s steps(1) infinite;
+}
+
+#neko .heya .kt-l {
+  left: 56px;
+}
+
+#neko .heya .kt-r {
+  right: 56px;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAQUlEQVR42mPsyvL4z0ACYIQx3j8585+BgYHh3s1zDErqRnAF6HwmBhLBqIZRDaMaRjWMahgEGuDF/dm9s/7TxAYAaqcPPrBCrj0AAAAASUVORK5CYII=");
+  animation-name: kt-pix-r;
+  animation-delay: -0.8s;
+}
+
+@keyframes kt-pix {
+  0%  { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAARUlEQVR42mPsyvL4z0ACYHz/5Axcw72b5xiU1I0YsPEFZUwYGRgYGJgYSASjGkY1jGoY1TCqYRBoYLl38xyKACE+yTYAAEZlFA/w5JU6AAAAAElFTkSuQmCC"); }
+  25% { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAXklEQVR42mPsyvL4z0ACYHz/5Axcw72b5xiU1I0YsPEFZUwYGRgYGJgYSASjGkaMBlgaYWBgYFBSN2K4d/McAzY+LM0NZU+P5ofhoIGYFDscUisMsCAX7cgAF59kGwBUaihxDrM6kgAAAABJRU5ErkJggg=="); }
+  50% { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAbklEQVR42mPsyvL4z0ACYHz/5Axcw72b5xiU1I0YsPEFZUwYGRgYGJgYSAQjUwMsuBgYGBiU1I0Y7t08x4CNDwt+om0YjQfaayAm8kiOuBEdrIzIHGKKHJJsEJQxYRx2oURMSFFuw9m9s/5T1Q8AX6g3I4DMkWUAAAAASUVORK5CYII="); }
+  75% { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAWElEQVR42mPsyvL4z0ACYHz/5Axcw72b5xiU1I0YsPEFZUwYGRgYGJgYSASjGkY1jGqgqwZYXmVgYGBQUjdiuHfzHAM2PizvjwbrSNHAAivWkQE+Psk2AADYqh4PgmpDcgAAAABJRU5ErkJggg=="); }
+}
+
+@keyframes kt-pix-r {
+  0%  { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAQUlEQVR42mPsyvL4z0ACYIQx3j8585+BgYHh3s1zDErqRnAF6HwmBhLBqIZRDaMaRjWMahgEGuDF/dm9s/7TxAYAaqcPPrBCrj0AAAAASUVORK5CYII="); }
+  25% { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAUklEQVR42mPsyvL4z0ACYIQx3j8585+BgYHh3s1zDErqRnAF6HwmBhLBqIYRpYHYdCQoY8I4WP0gKGPCOBrTIyW1EpNSh4unWWAeRKaRPU6xDQBPZigPIBLP2AAAAABJRU5ErkJggg=="); }
+  50% { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAZElEQVR42mPsyvL4z0ACYIQx3j8585+BgYHh3s1zDErqRnAF6HwmBhLByNVAbJAKypgwMsEYo8E6OCKOmEgbDVaiNZASpAwMDAxMpOSFYRNKZ/fO+k9sCJFlAwvMVGSAzqfIBgBHNjbs+3sEWgAAAABJRU5ErkJggg=="); }
+  75% { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAiCAYAAABr0zihAAAAS0lEQVR42mPsyvL4z0ACYIQx3j8585+BgYHh3s1zDErqRnAF6HwmBhLBqIZRDaMa6K6B2PwsKGPCOBqsI0UDCywJICcHZIDOJ9kGAN6rHa2Cgui8AAAAAElFTkSuQmCC"); }
+}
+
+/* テレビ：角をカクカクに、上にドットのアンテナ */
+.tv-wrap {
+  position: relative;
+  padding-top: 52px;
+  filter: drop-shadow(8px 8px 0 #111);
+}
+
+.tv-ant {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 160px;
+  height: 56px;
+  margin-left: -80px;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAOCAYAAABdC15GAAAAZUlEQVR42tWV0Q3AIAgFqeMwAuy/gB+sgxPUWOGhfQPcXYKJRC/rqt5VnYBbcTT6+0TEr2cjItOZmUDYVTLAyCcTFsDjIqKyuB1hedwX8bG4lYDjcbOQrLgnCmDmaYiZhRzX/8UDtBIupmcgVJYAAAAASUVORK5CYII=") no-repeat 0 0 / 160px 56px;
+  image-rendering: pixelated;
+}
+
+.tv {
+  clip-path: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
+  box-shadow: inset 0 0 0 6px #6f6652, inset 0 -14px 0 #9f9479;
+}
+
+.tv-screen {
+  border-radius: 0;
+  clip-path: polygon(0 16px, 8px 16px, 8px 8px, 16px 8px, 16px 0, calc(100% - 16px) 0, calc(100% - 16px) 8px, calc(100% - 8px) 8px, calc(100% - 8px) 16px, 100% 16px, 100% calc(100% - 16px), calc(100% - 8px) calc(100% - 16px), calc(100% - 8px) calc(100% - 8px), calc(100% - 16px) calc(100% - 8px), calc(100% - 16px) 100%, 16px 100%, 16px calc(100% - 8px), 8px calc(100% - 8px), 8px calc(100% - 16px), 0 calc(100% - 16px));
+}
+
+.tv-screen::after {
+  border-radius: 0;
+}
+
+.tv-side i {
+  box-shadow: inset 0 0 0 4px #111, inset 8px 8px 0 -4px #777;
+}
+
+/* チャンネルの先がないとき：砂嵐の中に「テープを出す」 */
+.tv-end {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 18px;
+  border: 3px solid #fff;
+  background: rgba(0, 0, 0, .7);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.tv-end:hover {
+  background: #ffe14d;
+  border-color: #ffe14d;
+  color: #222;
+  text-shadow: none;
+}
+
+/* テープを出すとき：入れるときの逆まわし */
+#vcr-load.go.out .tape-obj,
+#vcr-load.go.out .te,
+#vcr-load.go.out .led,
+#vcr-load.go.out .disp {
+  animation-direction: reverse;
+}
+
+@media all {
+  .tv-room .tv-wrap {
+    grid-column: 1 / -1;
+  }
 }

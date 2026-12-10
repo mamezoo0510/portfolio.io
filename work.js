@@ -48,6 +48,56 @@
     });
     mark();
 
+    // 全画面ボタン（動画・画像の外にある）：今見ているものを全画面で
+    var full = wd.querySelector('.vw-full');
+    if (full) {
+      full.addEventListener('click', function () {
+        var sl = slides[cur()];
+        if (!sl) return;
+        var el = sl.querySelector('iframe') || sl.querySelector('img') || sl;
+        var req = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitEnterFullscreen;
+        if (req) {
+          try {
+            var r = req.call(el);
+            if (r && r.catch) r.catch(function () { fallback(sl); });
+            return;
+          } catch (e) {}
+        }
+        fallback(sl);
+      });
+    }
+    // 全画面にできないスマホ（iPhoneなど）では、別のタブで大きく開く
+    function fallback(sl) {
+      var yt = sl.getAttribute('data-yt');
+      var img = sl.querySelector('img');
+      var url = yt || (img && img.src);
+      if (url) window.open(url, '_blank', 'noopener');
+    }
+
+    // タイトルが1行に入りきらないときは、横に何度も流す
+    var tt = wd.querySelector('.wd-title');
+    var mq = tt && tt.querySelector('.mq');
+    var orig = mq ? mq.innerHTML : '';
+    function fit() {
+      if (!mq) return;
+      tt.classList.remove('nagare');
+      mq.innerHTML = orig;
+      if (mq.scrollWidth > tt.clientWidth + 2) {
+        mq.innerHTML = '<span class="mq-a">' + orig + '</span><span class="mq-a" aria-hidden="true">' + orig + '</span>';
+        mq.style.setProperty('--mq-dur', Math.max(8, mq.scrollWidth / 40) + 's');
+        tt.classList.add('nagare');
+      }
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (window.ResizeObserver && tt) {
+      var lastW = -1;
+      new ResizeObserver(function () {
+        if (tt.clientWidth !== lastW) { lastW = tt.clientWidth; fit(); }
+      }).observe(tt);
+    }
+    window.addEventListener('hashchange', function () { setTimeout(fit, 60); });
+
     // 夕焼けのスクロールバー（黄色い帽子の子どもがつまみ）
     var strip = wd.querySelector('.vw-thumbs');
     if (!strip || strip.hidden) return;

@@ -223,6 +223,13 @@
     });
   });
 
+  // 作品ページは、いつも一番上から表示する（下にずれて開くことがあったので）
+  if (document.getElementById('work-detail') && !/#/.test(location.href)) {
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    window.scrollTo(0, 0);
+    window.addEventListener('load', function () { window.scrollTo(0, 0); });
+  }
+
   // 履歴の何番目のページかを覚えておき、ブラウザの「戻る」と「進む」を見分ける
   function ssGet(k) { try { return +sessionStorage.getItem(k) || 0; } catch (e) { return 0; } }
   function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
@@ -259,6 +266,21 @@
 
   // F3ATUR3D / GALL3RY の作品を、雲が通り過ぎたあとに一個ずつ、渦を巻きながら出す
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 画像が読み込めなかったときは「NO SIGNAL」のドット画像に差しかえる（どのページの画像でも）
+  var ERR_IMG = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2036%22%20width%3D%22640%22%20height%3D%22360%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220.00%22%20y%3D%220%22%20width%3D%229.24%22%20height%3D%2224.5%22%20fill%3D%22%23c0c0c0%22/%3E%3Crect%20x%3D%229.14%22%20y%3D%220%22%20width%3D%229.24%22%20height%3D%2224.5%22%20fill%3D%22%23c0c000%22/%3E%3Crect%20x%3D%2218.29%22%20y%3D%220%22%20width%3D%229.24%22%20height%3D%2224.5%22%20fill%3D%22%2300c0c0%22/%3E%3Crect%20x%3D%2227.43%22%20y%3D%220%22%20width%3D%229.24%22%20height%3D%2224.5%22%20fill%3D%22%2300c000%22/%3E%3Crect%20x%3D%2236.57%22%20y%3D%220%22%20width%3D%229.24%22%20height%3D%2224.5%22%20fill%3D%22%23c000c0%22/%3E%3Crect%20x%3D%2245.71%22%20y%3D%220%22%20width%3D%229.24%22%20height%3D%2224.5%22%20fill%3D%22%23c00000%22/%3E%3Crect%20x%3D%2254.86%22%20y%3D%220%22%20width%3D%229.24%22%20height%3D%2224.5%22%20fill%3D%22%230000c0%22/%3E%3Crect%20x%3D%220%22%20y%3D%2224.5%22%20width%3D%2264%22%20height%3D%2211.5%22%20fill%3D%22%23111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2210%22%20width%3D%2236%22%20height%3D%2212%22%20fill%3D%22%23111%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2218.6%22%20font-family%3D%22monospace%22%20font-size%3D%225.4%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ENO%20SIGNAL%3C/text%3E%3Ctext%20x%3D%2232%22%20y%3D%2231.5%22%20font-family%3D%22monospace%22%20font-size%3D%223.6%22%20fill%3D%22%23bbb%22%20text-anchor%3D%22middle%22%3E%E7%94%BB%E5%83%8F%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%81%E3%81%BE%E3%81%9B%E3%82%93%E3%81%A7%E3%81%97%E3%81%9F%3C/text%3E%3C/svg%3E";
+  function broken(img) {
+    if (img.dataset.err) return;
+    img.dataset.err = '1';
+    img.removeAttribute('srcset');
+    img.src = ERR_IMG;
+  }
+  document.addEventListener('error', function (e) {
+    if (e.target && e.target.tagName === 'IMG') broken(e.target);
+  }, true);
+  document.querySelectorAll('img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) broken(img);
+  });
 
   function twirl(img) {
     function done() { img.classList.remove('tw-wait'); }
@@ -342,8 +364,18 @@
       cl.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
       el.appendChild(cl);
     }
+    // 小鳥も飛ばす（1〜2羽、ときどき）
+    var nb = Math.random() < 0.35 ? 0 : 1 + (Math.random() < 0.4 ? 1 : 0);
+    for (var bi = 0; bi < nb; bi++) {
+      var bd = document.createElement('i');
+      bd.className = 'tori';
+      bd.style.top = Math.round(5 + Math.random() * 60) + '%';
+      bd.style.animationDuration = (2.4 + Math.random() * 1.2).toFixed(2) + 's, 0.32s';
+      bd.style.animationDelay = (0.2 + Math.random() * 0.6).toFixed(2) + 's, 0s';
+      el.appendChild(bd);
+    }
     setTimeout(function () {
-      el.querySelectorAll('.kumo-cl').forEach(function (x) { x.remove(); });
+      el.querySelectorAll('.kumo-cl, .tori').forEach(function (x) { x.remove(); });
     }, 4400);
     var img = el.querySelector('img');
     if (img) {
@@ -385,6 +417,7 @@
   });
 
   kumo(document);
+  document.documentElement.classList.add('kumo-ready');
 
   // GALL3RY の絞り込みボタン（ALL / MUSIC VIDEO …）を押すたびに、雲から出し直す
   document.addEventListener('click', function (e) {
@@ -398,9 +431,9 @@
 
   // ページ内で切り替わる場合（プレビュー用）
   window.addEventListener('hashchange', function () {
-    setTimeout(function () {
+    requestAnimationFrame(function () {
       document.querySelectorAll('.view:not([hidden])').forEach(kumo);
-    }, 0);
+    });
     if (inside) { inside = false; stamp(); return; }
     backOrForward();
   });

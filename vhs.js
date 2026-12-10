@@ -30,10 +30,12 @@
     '<div class="ld-t">N0W L0ADING</div><div class="ld-bar">' + '<i></i>'.repeat(8) + '</div>';
   document.body.appendChild(ov);
 
-  function insertTape(year, done) {
+  function insertTape(year, done, out) {
     if (still) return done();
     ov.querySelector('.tape-obj span').textContent = year;
-    ov.classList.remove('go');
+    ov.querySelector('.disp').textContent = out ? '⏏ EJECT' : '▶ PLAY';
+    ov.classList.remove('go', 'out');
+    if (out) ov.classList.add('out');
     ov.hidden = false;
     void ov.offsetWidth;
     ov.classList.add('go');
@@ -42,7 +44,7 @@
     var t = setInterval(function () { if (n < cs.length) cs[n++].classList.add('on'); else clearInterval(t); }, LOAD / cs.length);
     setTimeout(function () {
       done();
-      setTimeout(function () { ov.hidden = true; ov.classList.remove('go'); }, 250);
+      setTimeout(function () { ov.hidden = true; ov.classList.remove('go', 'out'); }, 250);
     }, LOAD);
   }
 
@@ -51,8 +53,8 @@
   function buildRoom() {
     room.innerHTML =
       '<div class="tv-top"><span class="tv-year"></span><button class="eject" type="button">⏏ テープを出す</button></div>' +
-      '<div class="tv"><div class="tv-screen"><div class="tv-pic"></div><canvas class="tv-noise" width="96" height="72"></canvas><div class="tv-osd"></div></div>' +
-      '<div class="tv-side"><span class="ch">01</span><i></i><i></i><span class="grill"></span></div></div>' +
+      '<div class="tv-wrap"><i class="tv-ant"></i><div class="tv"><div class="tv-screen"><div class="tv-pic"></div><canvas class="tv-noise" width="96" height="72"></canvas><div class="tv-osd"></div></div>' +
+      '<div class="tv-side"><span class="ch">01</span><i></i><i></i><span class="grill"></span></div></div></div>' +
       '<div class="remote" aria-label="リモコン"><div class="rimokon"><i class="rled"></i>' +
       '<button type="button" class="rc-up" aria-label="前のチャンネル">▲</button>' +
       '<button type="button" class="rc-down" aria-label="次のチャンネル">▼</button></div><div class="rte"></div></div>' +
@@ -81,27 +83,39 @@
     }, 50);
   }
 
+  // ch が list.length（最後の先）または -1（最初の前）のときは、砂嵐の中に「テープを出す」
   function tune(k) {
     if (!list.length) return;
-    ch = (k + list.length) % list.length;
+    k = Math.max(-1, Math.min(list.length, k));
+    ch = k;
+    var pic = room.querySelector('.tv-pic');
+    var osd = room.querySelector('.tv-osd');
+    clearTimeout(osd._t);
+    room.querySelectorAll('.tv-list li').forEach(function (li, j) { li.classList.toggle('is-on', j === ch); });
+    if (k < 0 || k >= list.length) {
+      room.querySelector('.ch').textContent = '--';
+      osd.textContent = '';
+      pic.innerHTML = '<button type="button" class="tv-end">⏏ テープを出す</button>';
+      pic.querySelector('.tv-end').addEventListener('click', eject);
+      noise(Infinity);
+      return;
+    }
     var w = list[ch];
     var num = ('0' + (ch + 1)).slice(-2);
     room.querySelector('.ch').textContent = num;
-    var osd = room.querySelector('.tv-osd');
     osd.textContent = 'CH ' + num;
-    clearTimeout(osd._t);
     osd._t = setTimeout(function () { osd.textContent = ''; }, 2200);
-    var pic = room.querySelector('.tv-pic');
     pic.innerHTML = (w.th ? '<img src="' + esc(w.th) + '" alt="">' : '') +
       (w.yt ? '<button type="button" class="tv-play">▶ 再生</button>' : '');
     var play = pic.querySelector('.tv-play');
     if (play) {
       play.addEventListener('click', function () {
-        pic.innerHTML = '<iframe src="' + esc(embedUrl(w.yt)) + '?autoplay=1" title="' + esc(w.t) +
-          '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        var src = embedUrl(w.yt);
+        src += (src.indexOf('?') >= 0 ? '&' : '?') + 'autoplay=1';
+        pic.innerHTML = '<iframe src="' + esc(src) + '" title="' + esc(w.t) +
+          '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
       });
     }
-    room.querySelectorAll('.tv-list li').forEach(function (li, j) { li.classList.toggle('is-on', j === ch); });
     noise(still ? 0 : 450);
   }
 
@@ -135,12 +149,16 @@
     tune(0);
   }
 
+  // テープを出す：デッキからテープが出てきて、手が取り出す読み込み
   function eject() {
-    clearInterval(noiseT);
-    room.hidden = true;
-    room.innerHTML = '';
-    tapes.hidden = false;
-    hint.hidden = false;
+    insertTape(year, function () {
+      clearInterval(noiseT);
+      room.hidden = true;
+      room.innerHTML = '';
+      tapes.hidden = false;
+      hint.hidden = false;
+      window.scrollTo(0, 0);
+    }, true);
   }
 
   root.querySelectorAll('.tape').forEach(function (t) {

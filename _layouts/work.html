@@ -13,10 +13,8 @@ layout: default
 {%- assign t = site.work_types | where: "value", page.type | first -%}
 <div id="work-detail">
   <div class="wd-head">
-    <div>
-      <h1>{% if page.link and page.link != "" %}<a class="wd-title-link" href="{{ page.link }}" target="_blank" rel="noopener">{{ page.title }}<span class="wd-out">↗</span></a>{% else %}{{ page.title }}{% endif %}</h1>
-      <p class="wd-meta">{{ page.year }}{% if t %}　{{ t.label }}{% endif %}</p>
-    </div>
+    <h1 class="wd-title"><span class="mq">{% if page.link and page.link != "" %}<a class="wd-title-link" href="{{ page.link }}" target="_blank" rel="noopener">{{ page.title }}<span class="wd-out">↗</span></a>{% else %}{{ page.title }}{% endif %}</span></h1>
+    <p class="wd-meta">{{ page.year }}{% if t %}　{{ t.label }}{% endif %}</p>
   </div>
 
   <nav class="wd-nav">
@@ -24,11 +22,10 @@ layout: default
     <a class="wd-next" href="{{ next.url | relative_url }}">次の作品 →</a>
   </nav>
 
-  <div class="viewer">
-    <button class="vw-arrow vw-prev" type="button" aria-label="前の画像">◀</button>
+  <div class="viewer{% if page.type == 'ARTWORK' %} is-art{% endif %}">
     <div class="vw-track">
       {%- if yt != "" %}
-      <div class="vw-slide"><iframe src="{{ yt }}" title="{{ page.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div class="vw-slide is-video" data-yt="{{ page.youtube }}"><iframe src="{{ yt }}" title="{{ page.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
       {%- endif %}
       {%- for img in page.images %}
       <div class="vw-slide"><img src="{{ img | relative_url }}" alt="" loading="lazy" /></div>
@@ -37,6 +34,10 @@ layout: default
       <div class="vw-slide"><img src="{{ page.thumbnail | relative_url }}" alt="" loading="lazy" /></div>
       {%- endif %}
     </div>
+  </div>
+  <div class="vw-ctrl">
+    <button class="vw-arrow vw-prev" type="button" aria-label="前の画像">◀</button>
+    <button class="vw-full" type="button">⛶ 全画面</button>
     <button class="vw-arrow vw-next" type="button" aria-label="次の画像">▶</button>
   </div>
 
