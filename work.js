@@ -1,90 +1,130 @@
-// --------------------------------------
-// work.js
-// 作品詳細ページのスクリプト
-// --------------------------------------
+// 作品ページのビューア：左右の矢印と下のサムネで、動画と画像を切り替える
+(function () {
+  // 白い枠をうねうねさせるフィルター（1回だけ作る）
+  if (!document.getElementById('uneune')) {
+    var defs = document.createElement('div');
+    defs.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="uneune">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="1">' +
+      '<animate attributeName="seed" values="1;2;3;4;5;6" dur="0.9s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence>' +
+      '<feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+    document.body.appendChild(defs.firstChild);
+  }
 
-// URL の ?no=〇〇 を取得する処理
-const params = new URLSearchParams(window.location.search);
-const workNo = params.get('no'); // ← "20251129" などの番号が取れる
-
-// 表示先の要素
-const container = document.getElementById('work-detail');
-
-// JSONを読み込む
-fetch('./videos.json')
-  .then((res) => res.json())
-  .then((data) => {
-    // JSON配列から、no がURLと一致する作品データを探す
-    const work = data.find((item) => String(item.no) === workNo);
-
-    if (!work) {
-      container.innerHTML = '<p>作品が見つかりません。</p>';
-      return;
+  document.querySelectorAll('#work-detail').forEach(function (wd) {
+    var tr = wd.querySelector('.vw-track');
+    if (tr && !wd.querySelector('.vw-frame')) {
+      var fr = document.createElement('div');
+      fr.className = 'vw-frame';
+      tr.after(fr);
     }
+    var track = wd.querySelector('.vw-track');
+    if (!track) return;
+    var slides = track.querySelectorAll('.vw-slide');
+    var ths = wd.querySelectorAll('.vw-th');
+    var prev = wd.querySelector('.vw-prev');
+    var next = wd.querySelector('.vw-next');
+    if (slides.length < 2) {
+      prev.hidden = true;
+      next.hidden = true;
+      wd.querySelector('.vw-thumbs').hidden = true;
+    }
+    function cur() { return Math.round(track.scrollLeft / (track.clientWidth || 1)); }
+    function go(k) {
+      k = (k + slides.length) % slides.length;
+      track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' });
+    }
+    function mark() {
+      var c = cur();
+      ths.forEach(function (t, j) { t.classList.toggle('is-on', j === c); });
+      wd.dispatchEvent(new CustomEvent('vw-mark', { detail: c }));
+    }
+    prev.addEventListener('click', function () { go(cur() - 1); });
+    next.addEventListener('click', function () { go(cur() + 1); });
+    ths.forEach(function (t, j) { t.addEventListener('click', function () { go(j); }); });
+    track.addEventListener('scroll', function () { clearTimeout(track._t); track._t = setTimeout(mark, 60); });
+    wd.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(cur() - 1);
+      if (e.key === 'ArrowRight') go(cur() + 1);
+    });
+    mark();
 
-    // 作品データを使ってHTMLを生成
-    displayWork(work);
+    // 夕焼けのスクロールバー（黄色い帽子の子どもがつまみ）
+    var strip = wd.querySelector('.vw-thumbs');
+    if (!strip || strip.hidden) return;
+    var bar = document.createElement('div');
+    bar.className = 'yuyake';
+    bar.innerHTML = '<i class="hi"></i><i class="kanban hidari"></i><i class="kanban"></i><i class="kodomo"></i>';
+    var wrap = document.createElement('div');
+    wrap.className = 'yuyake-wrap';
+    strip.after(wrap);
+    wrap.appendChild(bar);
+    var serifu = document.createElement('div');
+    serifu.className = 'serifu';
+    serifu.textContent = 'てくてく…';
+    wrap.appendChild(serifu);
+    var kid = bar.querySelector('.kodomo');
+    var SIGN = 44; // 左右はしの看板のぶん
+    var last = 0, stop;
+    function room() { return Math.max(0, bar.clientWidth - kid.offsetWidth - SIGN * 2); }
+    function place() {
+      var max = strip.scrollWidth - strip.clientWidth;
+      bar.hidden = max <= 0;
+      serifu.hidden = bar.hidden;
+      var r = max > 0 ? strip.scrollLeft / max : 0;
+      kid.style.left = Math.round(SIGN + r * room()) + 'px';
+      kid.classList.toggle('mukou', strip.scrollLeft < last);
+      serifu.style.left = (bar.offsetLeft + kid.offsetLeft + kid.offsetWidth / 2) + 'px';
+      serifu.textContent = auto ? 'あるいてる。' : 'てくてく…';
+      if (strip.scrollLeft !== last) {
+        kid.classList.add('aruku');
+        serifu.classList.add('on');
+        clearTimeout(stop);
+        stop = setTimeout(function () {
+          kid.classList.remove('aruku');
+          serifu.classList.remove('on');
+        }, 450);
+      }
+      last = strip.scrollLeft;
+    }
+    function moveTo(clientX) {
+      var b = bar.getBoundingClientRect();
+      var r = (clientX - b.left - SIGN - kid.offsetWidth / 2) / (room() || 1);
+      r = Math.max(0, Math.min(1, r));
+      strip.scrollLeft = r * (strip.scrollWidth - strip.clientWidth);
+    }
+    // 画像（矢印・サムネ）を押して切り替えたときは、選んだサムネまで子どもが歩いていく
+    var auto = false, autoT;
+    wd.addEventListener('vw-mark', function (e) {
+      var th = ths[e.detail];
+      if (!th) return;
+      var to = th.offsetLeft - strip.offsetLeft - (strip.clientWidth - th.offsetWidth) / 2;
+      to = Math.max(0, Math.min(strip.scrollWidth - strip.clientWidth, to));
+      if (Math.abs(to - strip.scrollLeft) < 2) return;
+      setAuto();
+      strip.scrollTo({ left: to, behavior: 'smooth' });
+    });
+    function setAuto() {
+      auto = true;
+      clearTimeout(autoT);
+      autoT = setTimeout(function () { auto = false; }, 1200);
+    }
+    ths.forEach(function (t) { t.addEventListener('pointerdown', setAuto); });
+    prev.addEventListener('pointerdown', setAuto);
+    next.addEventListener('pointerdown', setAuto);
+    var drag = false;
+    bar.addEventListener('pointerdown', function (e) {
+      drag = true;
+      auto = false;
+      bar.setPointerCapture(e.pointerId);
+      moveTo(e.clientX);
+    });
+    bar.addEventListener('pointermove', function (e) { if (drag) moveTo(e.clientX); });
+    bar.addEventListener('pointerup', function () { drag = false; });
+    strip.addEventListener('scroll', place);
+    window.addEventListener('resize', place);
+    window.addEventListener('hashchange', function () { setTimeout(place, 50); });
+    place();
+    setTimeout(place, 300);
+    if (window.ResizeObserver) new ResizeObserver(place).observe(strip);
   });
-
-// --------------------------------------
-// 表示処理を関数化
-// --------------------------------------
-function displayWork(work) {
-  // タイトル
-  const title = document.createElement('h1');
-  title.textContent = work.title;
-
-  // 年
-  const year = document.createElement('p');
-  year.textContent = work.year;
-
-  // 説明（フル版）
-  const desc = document.createElement('p');
-  desc.innerHTML = work.description.replace(/\n/g, '<br>');
-
-  // メディアを包むdiv
-  const mediaBox = document.createElement('div');
-  mediaBox.classList.add('media-box');
-
-  // --- 動画の場合 ---
-  if (work.url && work.url.includes('youtube.com')) {
-    const iframe = document.createElement('iframe');
-    iframe.src = work.url;
-    iframe.width = '800';
-    iframe.height = '450';
-    iframe.allowFullscreen = true;
-    mediaBox.appendChild(iframe);
-  }
-
-  // --- 画像作品の場合 ---
-  // 画像が1枚の場合 → string
-  // 画像が複数の場合 → 配列
-  if (work.images) {
-    // 配列なら複数表示
-    if (Array.isArray(work.images)) {
-      work.images.forEach((imgPath) => {
-        const img = document.createElement('img');
-        img.src = imgPath; // "works/xxx.jpg"
-        img.classList.add('work-image');
-        mediaBox.appendChild(img);
-      });
-    } else {
-      // imagesが配列ではない場合
-      const img = document.createElement('img');
-      img.src = work.imgPath; // "works/xxx.jpg"
-      img.classList.add('work-image');
-      mediaBox.appendChild(img);
-    }
-  }
-  // thumbnailを最後にぶちこむことにした。これで画像登録なしの場合も画像が入る
-  const img = document.createElement('img');
-  img.src = work.thumbnail; // "works/xxx.jpg"
-  img.classList.add('work-image');
-  mediaBox.appendChild(img);
-
-  // 要素を画面に追加
-  container.appendChild(title);
-  container.appendChild(year);
-  container.appendChild(mediaBox);
-  container.appendChild(desc);
-}
+})();

@@ -2,7 +2,7 @@
 layout: default
 label: F3ATUR3D
 ---
-{%- assign works = site.works | sort: "order" | reverse -%}
+{%- assign works = site.works | sort: "sort_date" | reverse -%}
 <div id="works-container">
   {%- for w in works %}
   <a class="work-item" href="{{ w.url | relative_url }}">

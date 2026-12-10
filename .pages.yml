@@ -17,13 +17,20 @@ content:
     path: _works
     filename: '{order}.md'
     view:
-      fields: [title, year, type]
+      fields: [title, year, sort_date, type]
     fields:
       - name: order
         label: 番号
         type: number
         required: true
-        description: 並び順に使う数字。公開日の8桁（例：20260215）。大きいほど上に並びます
+        description: 作品ページのURLとファイル名に使う数字（例：20260215）。ほかの作品とかぶらなければOK
+      - name: sort_date
+        label: 日付（並び順用）
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: 並べる順番のためだけに使います。サイトには出ません（画面に出るのは「年」だけ）。新しい日付ほど上に並びます
       - name: year
         label: 年
         type: number
@@ -43,6 +50,10 @@ content:
             - { value: ARTWORK, label: ARTWORK }
             - { value: CG, label: CG }
             - { value: PHOTO, label: PHOTO }
+      - name: link
+        label: タイトルのリンク（なくてもOK）
+        type: string
+        description: 作品ページのタイトルを押したとき、別のタブで開くページのURL。なければ空のまま（タイトルはただの文字になります）
       - name: youtube
         label: YouTubeのURL
         type: string

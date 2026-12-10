@@ -2,26 +2,71 @@
 layout: default
 ---
 {%- assign yt = page.youtube | default: "" | replace: "watch?v=", "embed/" | replace: "youtu.be/", "www.youtube.com/embed/" -%}
+{%- assign all = site.works | sort: "sort_date" | reverse -%}
+{%- assign n = all | size -%}
+{%- assign i = 0 -%}
+{%- for w in all -%}{%- if w.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign pi = i | plus: n | minus: 1 | modulo: n -%}
+{%- assign ni = i | plus: 1 | modulo: n -%}
+{%- assign prev = all[pi] -%}
+{%- assign next = all[ni] -%}
+{%- assign t = site.work_types | where: "value", page.type | first -%}
 <div id="work-detail">
-  <h1>{{ page.title }}</h1>
-  <p>{{ page.year }}</p>
-
-  <div class="media-box">
-    {%- if yt != "" %}
-    <div class="video">
-      <iframe src="{{ yt }}" title="{{ page.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <div class="wd-head">
+    <div>
+      <h1>{% if page.link and page.link != "" %}<a class="wd-title-link" href="{{ page.link }}" target="_blank" rel="noopener">{{ page.title }}<span class="wd-out">↗</span></a>{% else %}{{ page.title }}{% endif %}</h1>
+      <p class="wd-meta">{{ page.year }}{% if t %}　{{ t.label }}{% endif %}</p>
     </div>
+  </div>
+
+  <nav class="wd-nav">
+    <a class="wd-prev" href="{{ prev.url | relative_url }}">← 前の作品</a>
+    <a class="wd-next" href="{{ next.url | relative_url }}">次の作品 →</a>
+  </nav>
+
+  <div class="viewer">
+    <button class="vw-arrow vw-prev" type="button" aria-label="前の画像">◀</button>
+    <div class="vw-track">
+      {%- if yt != "" %}
+      <div class="vw-slide"><iframe src="{{ yt }}" title="{{ page.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      {%- endif %}
+      {%- for img in page.images %}
+      <div class="vw-slide"><img src="{{ img | relative_url }}" alt="" loading="lazy" /></div>
+      {%- endfor %}
+      {%- if page.thumbnail %}
+      <div class="vw-slide"><img src="{{ page.thumbnail | relative_url }}" alt="" loading="lazy" /></div>
+      {%- endif %}
+    </div>
+    <button class="vw-arrow vw-next" type="button" aria-label="次の画像">▶</button>
+  </div>
+
+  <div class="vw-thumbs">
+    {%- if yt != "" %}
+    <button type="button" class="vw-th is-video"><img src="{{ page.thumbnail | relative_url }}" alt="動画" /></button>
     {%- endif %}
     {%- for img in page.images %}
-    <img class="work-image" src="{{ img | relative_url }}" alt="" loading="lazy" />
+    <button type="button" class="vw-th"><img src="{{ img | relative_url }}" alt="" loading="lazy" /></button>
     {%- endfor %}
     {%- if page.thumbnail %}
-    <img class="work-image" src="{{ page.thumbnail | relative_url }}" alt="" loading="lazy" />
+    <button type="button" class="vw-th"><img src="{{ page.thumbnail | relative_url }}" alt="" loading="lazy" /></button>
     {%- endif %}
   </div>
 
-  <p>{% for c in page.credits %}{{ c | escape }}<br />{% endfor %}</p>
+  <p class="wd-credits">{% for c in page.credits %}{{ c | escape }}<br />{% endfor %}</p>
   {{ content }}
+
+  <h2 class="wd-more-h">OTH3R W0RKS</h2>
+  <div class="wd-more">
+    {%- for k in (1..6) -%}
+    {%- if k < n -%}
+    {%- assign oi = i | plus: k | modulo: n -%}
+    {%- assign o = all[oi] -%}
+    {%- assign ot = site.work_types | where: "value", o.type | first -%}
+    <a class="gallery-item" href="{{ o.url | relative_url }}"><img src="{{ o.thumbnail | relative_url }}" alt="" loading="lazy" /><span class="gi-t">{{ o.title }}</span><span class="gi-m">{{ o.year }}{% if ot %}　{{ ot.label }}{% endif %}</span></a>
+    {%- endif -%}
+    {%- endfor -%}
+  </div>
 </div>
 
 <button id="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.href='{{ '/gallery.html' | relative_url }}'">← 戻る</button>
+<script src="{{ '/work.js' | relative_url }}"></script>

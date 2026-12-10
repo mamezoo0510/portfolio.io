@@ -2,7 +2,7 @@
 layout: default
 label: GALL3RY
 ---
-{%- assign works = site.works | sort: "order" | reverse -%}
+{%- assign works = site.works | sort: "sort_date" | reverse -%}
 {%- assign used = works | map: "type" | uniq -%}
 <div id="category-bar">
   <button class="category-btn is-on" type="button" data-type="ALL">ALL</button>
