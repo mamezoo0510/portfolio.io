@@ -1,0 +1,69 @@
+media:
+  - name: thumbs
+    label: サムネイル
+    input: thumbs
+    output: /thumbs
+    categories: [image]
+  - name: works
+    label: 作品の画像
+    input: works
+    output: /works
+    categories: [image]
+
+content:
+  - name: works
+    label: 作品
+    type: collection
+    path: _works
+    filename: '{order}.md'
+    view:
+      fields: [title, year, type]
+    fields:
+      - name: order
+        label: 番号
+        type: number
+        required: true
+        description: 並び順に使う数字。公開日の8桁（例：20260215）。大きいほど上に並びます
+      - name: year
+        label: 年
+        type: number
+        required: true
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: type
+        label: カテゴリ
+        type: select
+        options:
+          values:
+            - { value: MUSICVIDEO, label: MUSIC VIDEO }
+            - { value: CM, label: CM }
+            - { value: DOCUMENTARY, label: DOCUMENTARY }
+            - { value: ARTWORK, label: ARTWORK }
+            - { value: CG, label: CG }
+            - { value: PHOTO, label: PHOTO }
+      - name: youtube
+        label: YouTubeのURL
+        type: string
+        description: 普通のURL（watch?v=〜）でも埋め込み用のURLでもOK。動画がない作品は空のまま
+      - name: thumbnail
+        label: サムネイル
+        type: image
+        options:
+          media: thumbs
+      - name: images
+        label: 作品の画像
+        type: image
+        list: true
+        options:
+          media: works
+      - name: credits
+        label: クレジット
+        type: string
+        list: true
+        description: 「MUSIC by 〇〇」などを1行ずつ
+      - name: body
+        label: メモ
+        type: rich-text
+        description: 作品ページの最後に出る文章（なくてもOK）

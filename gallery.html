@@ -1,36 +1,37 @@
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>n3v3r3ndingstory | GALL3RY</title>
-    <link rel="stylesheet" href="gallery.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="about.css" />
-  </head>
-  <body>
-    <header>
-      <a href="index.html" id="gallery-link" class="ps1-font">F3ATUR3D</a>
-      <a href="gallery.html" id="gallery-link" class="ps1-font">GALL3RY</a>
-      <a href="about.html" id="gallery-link" class="ps1-font">A60UT</a>
-    </header>
-    <!-- カテゴリボタン -->
-    <div id="category-bar">
-      <button class="category-btn" data-type="ALL">ALL</button>
-      <button class="category-btn" data-type="MUSICVIDEO">MUSIC VIDEO</button>
-      <button class="category-btn" data-type="CM">CM</button>
-      <button class="category-btn" data-type="DOCDOCUMENTARY">DOCDOCUMENTARY</button>
-      <button class="category-btn" data-type="CG">CG</button>
-      <button class="category-btn" data-type="PHOTO">Photo</button>
-    </div>
+---
+layout: default
+label: GALL3RY
+---
+{%- assign works = site.works | sort: "order" | reverse -%}
+{%- assign used = works | map: "type" | uniq -%}
+<div id="category-bar">
+  <button class="category-btn is-on" type="button" data-type="ALL">ALL</button>
+  {%- for c in site.work_types %}
+  {%- if used contains c.value %}
+  <button class="category-btn" type="button" data-type="{{ c.value }}">{{ c.label }}</button>
+  {%- endif %}
+  {%- endfor %}
+</div>
 
-    <!-- 3列グリッドサムネイル -->
-    <div id="gallery-grid"></div>
+<div id="gallery-grid">
+  {%- for w in works %}
+  <a class="gallery-item" href="{{ w.url | relative_url }}" data-type="{{ w.type }}" title="{{ w.title | escape }}">
+    <img src="{{ w.thumbnail | relative_url }}" alt="{{ w.title | escape }}" loading="lazy" />
+    {%- assign tl = site.work_types | where: "value", w.type | first %}
+    <span class="gi-t">{{ w.title }}</span>
+    <span class="gi-m">{{ w.year }}{% if tl %}　{{ tl.label }}{% endif %}</span>
+  </a>
+  {%- endfor %}
+</div>
 
-    <script src="gallery.js"></script>
-    <script src="./index.js"></script>
-    <footer id="footer" class="ps1-font">
-      <p>© wao n3v3r3ndingstory</p>
-    </footer>
-  </body>
-</html>
+<script>
+  document.querySelectorAll('.category-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var type = btn.dataset.type;
+      document.querySelectorAll('.category-btn').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      document.querySelectorAll('.gallery-item').forEach(function (item) {
+        item.hidden = !(type === 'ALL' || item.dataset.type === type);
+      });
+    });
+  });
+</script>

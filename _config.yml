@@ -1,0 +1,35 @@
+title: n3v3r3ndingstory
+lang: ja
+
+collections:
+  works:
+    output: true
+    permalink: /work/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: works
+    values:
+      layout: work
+
+# GALL3RY の絞り込みボタン（作品があるカテゴリだけ表示されます）
+work_types:
+  - value: MUSICVIDEO
+    label: MUSIC VIDEO
+  - value: CM
+    label: CM
+  - value: DOCUMENTARY
+    label: DOCUMENTARY
+  - value: ARTWORK
+    label: ARTWORK
+  - value: CG
+    label: CG
+  - value: PHOTO
+    label: PHOTO
+
+exclude:
+  - README.md
+  - HOW-TO-UPDATE.md
+  - videos.json
+  - "*.mp4"

@@ -1,50 +1,21 @@
-/* 全体設定 */
-body,
-html {
+/* -------------------------------------------------
+   全体（前の見た目のまま）
+---------------------------------------------------*/
+html,
+body {
   margin: 0;
   padding: 0;
-  height: 100%;
-  font-family: 'Arial', sans-serif;
-  color: rgb(0, 0, 0);
   overflow-x: hidden;
 }
 
 body {
-  background: #000;
-  color: #ffffff;
-  margin: 0;
+  background: #262626;
+  color: #fff;
   font-family: sans-serif;
 }
 
-/* オーバーレイ */
-#overlay {
-  position: relative;
-  text-align: center;
-  padding-top: 20vh;
-}
-
-/* フェードイン */
-.fade {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 1s ease-out,
-    transform 1s ease-out;
-}
-
-.fade.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* リスト装飾 */
-ul {
-  list-style: none;
-  padding: 0;
-}
-
 a {
-  color: white;
+  color: #fff;
   text-decoration: none;
   font-size: 1.2rem;
   display: block;
@@ -55,53 +26,833 @@ a:hover {
   text-decoration: underline;
 }
 
-#video-container {
-  position: relative;
-  width: 100%;
-  height: 100vh; /* ビューポートいっぱい */
+img {
+  max-width: 100%;
 }
 
-#gallery-link {
-  color: white;
-  text-decoration: none;
+/* ヘッダーのリンク */
+header .nav-link {
   font-size: 20px;
   margin: 20px;
 }
-.work-item {
-  padding-left: 20px; /* 左余白 */
-  padding-right: 20px; /* 右余白 */
-  margin-bottom: 40px; /* 下に余白 */
-}
-.work-item img {
-  width: 50%;
-  display: block;
-}
-#work-detail {
-  padding-left: 20px; /* 左余白 */
-  padding-right: 20px; /* 右余白 */
-  margin-bottom: 40px; /* 下に余白 */
-}
 
-/* -------------------------------------------------
-   フッター
----------------------------------------------------*/
-#footer {
-  width: 100%;
-  text-align: center;
-  padding: 30px 0;
-  margin-top: 30px;
-  border-top: 1px solid rgb(0, 0, 0);
-}
-
+/* PS1風の文字 */
 .ps1-font {
   font-family: 'Arial', 'Helvetica', sans-serif;
   font-weight: bold;
   font-size: 24px;
   color: rgba(255, 255, 255, 0);
   letter-spacing: 0.6px;
-
   filter: blur(1.5px) contrast(5);
   text-shadow:
     0px 0px 1px rgba(255, 255, 255, 0.8),
     0px 0px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* -------------------------------------------------
+   F3ATUR3D（トップの一覧）
+---------------------------------------------------*/
+.work-item {
+  font-size: 16px;
+  margin: 0 0 40px;
+  padding: 0 20px;
+}
+
+.work-item:hover {
+  text-decoration: none;
+}
+
+.work-item:hover h3 {
+  text-decoration: underline;
+}
+
+.work-item img {
+  width: 50%;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .work-item img {
+    width: 100%;
+  }
+}
+
+/* -------------------------------------------------
+   GALL3RY
+---------------------------------------------------*/
+#category-bar {
+  text-align: center;
+  margin: 20px auto;
+  width: 90%;
+}
+
+.category-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  padding: 6px 14px;
+  margin: 4px;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.category-btn:hover {
+  border-color: #fff;
+}
+
+.category-btn.is-on {
+  background: #fff;
+  color: #000;
+}
+
+#gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  margin: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover {
+  opacity: 0.75;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 1000px) {
+  #gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------
+   作品ページ
+---------------------------------------------------*/
+#work-detail {
+  padding: 0 20px;
+  margin-bottom: 40px;
+}
+
+.media-box .video {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+}
+
+.media-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.work-image {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 16px;
+}
+
+#back-btn {
+  margin: 0 20px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* -------------------------------------------------
+   A60UT（年ごとのリスト）
+---------------------------------------------------*/
+#frame {
+  padding: 0 20px;
+  margin-bottom: 40px;
+}
+
+.year {
+  margin-top: 40px;
+  padding: 5px 0;
+  border-bottom: 1px solid #555;
+}
+
+.work-link {
+  margin-top: 10px;
+  color: rgb(107, 185, 107);
+  font-size: 18px;
+}
+
+/* -------------------------------------------------
+   フッター
+---------------------------------------------------*/
+#footer {
+  text-align: center;
+  padding: 30px 0;
+  margin-top: 30px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* -------------------------------------------------
+   見た目の調整（スマホ対応・GALL3RYのグリッド）
+---------------------------------------------------*/
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  padding: 8px 0 4px;
+}
+
+/* F3ATUR3D：縦の並びのまま、幅と余白をそろえる */
+#works-container {
+  padding: 16px 20px 8px;
+}
+
+.work-item {
+  padding: 0;
+  margin: 0 0 clamp(48px, 7vw, 88px);
+}
+
+.work-item img {
+  width: min(62%, 760px);
+}
+
+.work-item h3 {
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.35;
+  margin: 16px 0 6px;
+}
+
+.work-item p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #bdbdbd;
+}
+
+.work-item p:first-of-type {
+  color: #8a8a8a;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.work-item:hover img {
+  opacity: 0.85;
+}
+
+/* GALL3RY：絞り込みは文字だけ、サムネの下にタイトル */
+#category-bar {
+  text-align: left;
+  width: auto;
+  margin: 8px 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.category-btn {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  margin: 0;
+  padding: 6px 0;
+  color: #8a8a8a;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.category-btn:hover {
+  color: #fff;
+}
+
+.category-btn.is-on {
+  background: none;
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+#gallery-grid {
+  width: auto;
+  margin: 0 20px;
+  gap: clamp(28px, 3vw, 40px) clamp(14px, 1.6vw, 22px);
+}
+
+.gallery-item {
+  font-size: 14px;
+}
+
+.gallery-item:hover {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.gallery-item:hover img {
+  opacity: 0.8;
+}
+
+.gallery-item img {
+  transition: opacity 0.3s;
+}
+
+.gi-t {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.gi-m {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #8a8a8a;
+  letter-spacing: 0.04em;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    padding: 10px 16px 0;
+  }
+
+  header .nav-link {
+    margin: 8px 0;
+    font-size: 17px;
+  }
+
+  #works-container {
+    padding: 12px 16px 0;
+  }
+
+  .work-item img {
+    width: 100%;
+  }
+
+  #category-bar {
+    margin: 4px 16px 18px;
+    gap: 2px 16px;
+  }
+
+  #gallery-grid {
+    margin: 0 16px;
+  }
+
+  #work-detail,
+  #frame {
+    padding: 0 16px;
+  }
+
+  #back-btn {
+    margin: 0 16px;
+  }
+
+  .work-item p {
+    font-size: 13px;
+  }
+}
+
+/* -------------------------------------------------
+   ドット文字（ファミコンっぽいガビガビの文字）
+   上のメニューのにじんだ文字（.ps1-font）はそのまま
+---------------------------------------------------*/
+body,
+button {
+  font-family: 'DotGothic16', 'Osaka', monospace;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+
+.work-item h3 {
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.work-item p,
+.work-item p:first-of-type {
+  font-size: 14px;
+}
+
+.gi-t {
+  font-size: 15px;
+}
+
+.gi-m,
+.category-btn {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+#frame h1 {
+  font-size: 32px;
+  letter-spacing: 0.04em;
+  margin: 24px 0 8px;
+}
+
+.year {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.work-link {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+#work-detail h1 {
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.4;
+}
+
+#back-btn {
+  font-family: 'DotGothic16', monospace;
+}
+
+/* ドット文字を少し太く（横に1ドット重ねる） */
+body {
+  text-shadow: 1px 0 0 currentColor;
+  letter-spacing: 0.04em;
+}
+
+/* -------------------------------------------------
+   遊び：ドットの矢印カーソルと、ピコッと跳ねるサムネ
+---------------------------------------------------*/
+html,
+body {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2222%22%20height%3D%2234%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%228%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%224%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%228%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2232%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2232%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") 0 0, auto;
+}
+
+a,
+button,
+.category-btn,
+#back-btn {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2222%22%20height%3D%2234%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%228%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%228%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%228%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%228%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2222%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%224%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2224%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%222%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%228%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%220%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2228%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2230%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2232%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2232%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") 0 0, pointer;
+}
+
+@keyframes pico {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-8px); }
+  50% { transform: translateY(-4px); }
+  75% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+.work-item:hover img,
+.gallery-item:hover img {
+  animation: pico 0.4s steps(1) 1;
+}
+
+.work-link:hover,
+.category-btn:hover {
+  animation: pico 0.4s steps(1) 1;
+}
+
+.work-link {
+  display: inline-block;
+}
+
+.year + .work-link,
+.work-link + .work-link {
+  display: block;
+  width: fit-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-item:hover img,
+  .gallery-item:hover img,
+  .work-link:hover,
+  .category-btn:hover {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------
+   作品ページへ移るときの、一瞬の「よみこみちゅう」
+---------------------------------------------------*/
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #262626;
+  color: #fff;
+  font-family: 'DotGothic16', 'Osaka', monospace;
+  font-size: 18px;
+  letter-spacing: .12em;
+}
+
+#loader[hidden] {
+  display: none !important;
+}
+
+#loader .ld-bar {
+  display: flex;
+  gap: 4px;
+}
+
+#loader .ld-bar i {
+  width: 12px;
+  height: 12px;
+  background: #4a4a4a;
+}
+
+#loader .ld-bar i.on {
+  background: #ffe14d;
+}
+
+#loader .ld-t::after {
+  content: "";
+  animation: ld-dots 0.6s steps(1) infinite;
+}
+
+@keyframes ld-dots {
+  0% { content: ""; }
+  33% { content: "."; }
+  66% { content: ".."; }
+}
+
+/* よみこみ中に流れていくドットの雲 */
+#loader {
+  overflow: hidden;
+}
+
+#loader .ld-t,
+#loader .ld-bar {
+  position: relative;
+  z-index: 1;
+}
+
+#loader .cloud {
+  position: absolute;
+  left: 0;
+  width: 60px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2220%22%20fill%3D%22%235a5a5a%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2216%22%20y%3D%220%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2220%22%20y%3D%220%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2224%22%20y%3D%220%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2228%22%20y%3D%220%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2216%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2220%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2224%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2228%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2232%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2244%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2216%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2220%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2224%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2228%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2232%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2236%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2240%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2244%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2252%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2256%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2252%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2212%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%224%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%228%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2252%22%20y%3D%2216%22%20width%3D%224%22%20height%3D%224%22/%3E%3C/svg%3E") no-repeat center / contain;
+  animation: cloud-go 2.4s steps(24) infinite;
+}
+
+#loader .cloud.c1 { top: 24%; animation-duration: 2.2s; }
+#loader .cloud.c2 { top: 40%; width: 96px; height: 32px; animation-duration: 3s; animation-delay: -1.4s; }
+#loader .cloud.c3 { top: 64%; animation-duration: 2.6s; animation-delay: -0.6s; }
+#loader .cloud.c4 { top: 78%; width: 84px; height: 28px; animation-duration: 3.4s; animation-delay: -2.2s; }
+
+@keyframes cloud-go {
+  from { transform: translateX(105vw); }
+  to { transform: translateX(-120px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loader .cloud { animation: none; display: none; }
+}
+
+/* -------------------------------------------------
+   戻るときの「ジャー」（ドットの水がうずを巻いて流れていく）
+---------------------------------------------------*/
+#flush {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: #262626;
+  color: #fff;
+  font-family: 'DotGothic16', 'Osaka', monospace;
+  font-size: 22px;
+  letter-spacing: .1em;
+}
+
+#flush[hidden] {
+  display: none !important;
+}
+
+#flush .uzu {
+  width: 184px;
+  height: 184px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22184%22%20height%3D%22184%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2272%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2248%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%220%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22176%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%220%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22176%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%220%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22176%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%220%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2314365e%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22176%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%220%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22176%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%228%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%228%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%228%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2216%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22168%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2216%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%236fb6ff%22/%3E%3Crect%20x%3D%2224%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22160%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22152%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23cfe8ff%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22176%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22176%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22176%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22176%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22176%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%232f7fd6%22/%3E%3C/svg%3E") no-repeat center / contain;
+  animation: uzu 0.9s steps(12) forwards;
+}
+
+@keyframes uzu {
+  0% { transform: rotate(0deg) scale(1); }
+  60% { transform: rotate(-540deg) scale(.7); }
+  100% { transform: rotate(-1080deg) scale(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #flush .uzu { animation: none; }
+}
+
+/* -------------------------------------------------
+   F3ATUR3D / GALL3RY / A60UT を押したとき：
+   窓辺の猫が植木鉢を落とす（ガシャーン）
+---------------------------------------------------*/
+#neko {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #262626;
+  overflow: hidden;
+  color: #fff;
+  font-family: 'DotGothic16', 'Osaka', monospace;
+  font-size: 22px;
+  letter-spacing: .1em;
+}
+
+#neko[hidden] {
+  display: none !important;
+}
+
+#neko .scene {
+  position: relative;
+  width: 300px;
+  height: 200px;
+}
+
+#neko .win {
+  position: absolute;
+  left: 30px;
+  top: 0;
+  width: 240px;
+  height: 170px;
+  box-sizing: border-box;
+  border: 8px solid #555;
+  background:
+    linear-gradient(#555, #555) center / 8px 100% no-repeat,
+    linear-gradient(#555, #555) center / 100% 8px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2225%22%20height%3D%2225%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2210%22%20y%3D%220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2215%22%20y%3D%220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2215%22%20y%3D%225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2220%22%20y%3D%225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23f3e9b0%22/%3E%3C/svg%3E") 170px 20px no-repeat,
+    #2e3b4d;
+}
+
+#neko .sill {
+  position: absolute;
+  left: 10px;
+  top: 170px;
+  width: 280px;
+  height: 12px;
+  background: #7a7a7a;
+}
+
+#neko .cat {
+  position: absolute;
+  left: 50px;
+  top: 86px;
+  width: 78px;
+  height: 84px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2278%22%20height%3D%2284%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2248%22%20y%3D%220%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%220%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23ffe14d%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2224%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2224%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2224%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2224%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2224%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%220%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2260%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%220%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2266%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%226%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2272%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2278%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2278%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2278%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2278%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2278%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%230e0e0e%22/%3E%3C/svg%3E") no-repeat;
+}
+
+#neko .pot {
+  position: absolute;
+  left: 190px;
+  top: 110px;
+  width: 48px;
+  height: 60px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2260%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2236%22%20y%3D%220%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2230%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2236%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2242%22%20y%3D%226%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2212%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%235fbf4a%22/%3E%3Crect%20x%3D%220%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%226%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2230%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%220%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%239c4a2a%22/%3E%3Crect%20x%3D%226%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2236%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%239c4a2a%22/%3E%3Crect%20x%3D%226%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2242%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%226%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2254%22%20width%3D%226%22%20height%3D%226%22%20fill%3D%22%23c8643c%22/%3E%3C/svg%3E") no-repeat;
+}
+
+#neko .boom {
+  visibility: hidden;
+  min-height: 1.4em;
+}
+
+#neko.go .cat { animation: neko-cat 1.3s forwards; }
+#neko.go .pot { animation: neko-pot 1.3s forwards; }
+#neko.go .boom { animation: neko-boom 1.3s steps(1) forwards; }
+
+@keyframes neko-cat {
+  0%   { transform: translateX(0); animation-timing-function: steps(3); }
+  30%  { transform: translateX(12px); animation-timing-function: steps(5); }
+  55%  { transform: translateX(60px); }
+  100% { transform: translateX(60px); }
+}
+
+@keyframes neko-pot {
+  0%   { transform: translate(0, 0) rotate(0); animation-timing-function: steps(1); }
+  30%  { transform: translate(0, 0) rotate(0); animation-timing-function: steps(5); }
+  55%  { transform: translate(70px, 0) rotate(0); animation-timing-function: steps(1); }
+  62%  { transform: translate(78px, 0) rotate(15deg); animation-timing-function: steps(5); }
+  100% { transform: translate(110px, 340px) rotate(140deg); }
+}
+
+@keyframes neko-boom {
+  0%  { visibility: hidden; }
+  82% { visibility: visible; }
+  100% { visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #neko.go .cat,
+  #neko.go .pot { animation: none; }
+}
+
+/* トイレ本体（上から見たドットの便器）。うずは便器の水の中で回る */
+#flush .toilet {
+  position: relative;
+  width: 175px;
+  height: 224px;
+}
+
+#flush .toilet .water {
+  position: absolute;
+  left: 32px;
+  top: 85px;
+  width: 111px;
+  height: 125px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #9fd0ff;
+  display: grid;
+  place-items: center;
+}
+
+#flush .toilet .uzu {
+  width: 145px;
+  height: 145px;
+  flex: none;
+}
+
+#flush .toilet .body {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22175%22%20height%3D%22224%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2221%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2235%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2242%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2249%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2270%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2277%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2284%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2291%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2298%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22105%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22119%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22126%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22133%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22140%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22147%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2235%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2242%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2249%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2256%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2263%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2270%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2277%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22105%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2284%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2291%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22119%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22126%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%2298%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22126%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22105%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22112%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22119%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22126%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22133%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22140%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22147%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22154%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%227%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22161%22%20y%3D%22161%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22168%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2214%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22154%22%20y%3D%22175%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22126%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22182%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22119%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22126%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22147%22%20y%3D%22189%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2228%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2242%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2249%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22119%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22196%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2235%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2242%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2249%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2263%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2277%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2284%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2291%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%2298%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22105%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23bdbdbd%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22119%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22126%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22133%22%20y%3D%22203%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2249%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2277%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2284%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2291%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%2298%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22105%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23f4f4f4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22119%22%20y%3D%22210%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%22217%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22217%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2277%22%20y%3D%22217%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2284%22%20y%3D%22217%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2291%22%20y%3D%22217%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%2298%22%20y%3D%22217%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3Crect%20x%3D%22105%22%20y%3D%22217%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%233a3a3a%22/%3E%3C/svg%3E") no-repeat;
+}
+
+#flush .toilet .lever {
+  position: absolute;
+  left: 35px;
+  top: 14px;
+  width: 28px;
+  height: 7px;
+  background: #8a8a8a;
+  transform-origin: 0 50%;
+  animation: lever 0.4s steps(2) 1;
+}
+
+@keyframes lever {
+  0% { transform: rotate(0); }
+  50% { transform: rotate(35deg); }
+  100% { transform: rotate(0); }
+}
+
+/* トイレの中身：最初は黄色い水とうんち → 流すと青いうずに変わって、まん中に吸い込まれる */
+#flush .toilet .water {
+  display: block;
+  animation: water-color 1.3s steps(6) forwards;
+}
+
+#flush .toilet .uzu {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 145px;
+  height: 145px;
+  margin: -72px 0 0 -72px;
+  opacity: 0;
+  animation: uzu2 1.3s steps(14) forwards;
+}
+
+#flush .toilet .unchi {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 45px;
+  height: 45px;
+  margin: -22px 0 0 -22px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2245%22%20height%3D%2245%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2220%22%20y%3D%220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2215%22%20y%3D%225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2220%22%20y%3D%225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2225%22%20y%3D%225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%225%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%225%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%220%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%225%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%220%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%225%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%238b5a2b%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2235%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%225%22%20y%3D%2240%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2240%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2240%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2240%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2240%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2240%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2240%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%235a3418%22/%3E%3C/svg%3E") no-repeat;
+  animation: unchi 1.3s steps(12) forwards;
+}
+
+@keyframes water-color {
+  0%, 45% { background: #e6cf5a; }
+  46%, 100% { background: #9fd0ff; }
+}
+
+@keyframes uzu2 {
+  0%, 18% { opacity: 0; transform: rotate(0) scale(1); filter: hue-rotate(-165deg) saturate(1.3); }
+  30% { opacity: 1; }
+  45% { filter: hue-rotate(-165deg) saturate(1.3); }
+  46% { filter: none; }
+  65% { transform: rotate(-600deg) scale(.75); filter: none; }
+  100% { opacity: 1; transform: rotate(-1200deg) scale(0); filter: none; }
+}
+
+@keyframes unchi {
+  0%, 20% { transform: rotate(0) scale(1); }
+  75% { transform: rotate(-900deg) scale(0); }
+  100% { transform: rotate(-900deg) scale(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #flush .toilet .water,
+  #flush .toilet .uzu,
+  #flush .toilet .unchi { animation: none; }
+}
+
+/* -------------------------------------------------
+   F3ATUR3D / GALL3RY / A60UT を押したとき：
+   口のおっきい、にっこにこの太陽が上からぴょんと出てくる
+---------------------------------------------------*/
+#neko .taiyo {
+  width: 184px;
+  height: 184px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22184%22%20height%3D%22184%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2264%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2272%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2280%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%2272%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%22104%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%22112%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%238a1f1f%22/%3E%3Crect%20x%3D%22120%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22104%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff6b7a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22112%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%233a1d0a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22120%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22128%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2256%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2264%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2272%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2280%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22104%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22168%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22176%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22144%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22152%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22160%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22168%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22176%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22136%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22144%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%22152%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%228%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%220%22%20y%3D%2288%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2232%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2216%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2288%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%2288%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22144%22%20y%3D%2232%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ff9d2e%22/%3E%3Crect%20x%3D%22152%22%20y%3D%2224%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23ffd83a%22/%3E%3C/svg%3E") no-repeat;
+}
+
+#neko.go .taiyo {
+  animation: taiyo 1.3s forwards;
+}
+
+@keyframes taiyo {
+  0%   { transform: translateY(-120vh) rotate(0); animation-timing-function: steps(4); }
+  28%  { transform: translateY(30px) rotate(10deg) scale(1.1, .85); animation-timing-function: steps(2); }
+  38%  { transform: translateY(-70px) rotate(-6deg) scale(.95, 1.08); animation-timing-function: steps(2); }
+  50%  { transform: translateY(8px) rotate(4deg) scale(1.05, .95); animation-timing-function: steps(1); }
+  58%  { transform: translateY(0) rotate(0) scale(1); animation-timing-function: steps(1); }
+  70%  { transform: translateY(0) rotate(0) scale(1.12); animation-timing-function: steps(1); }
+  80%  { transform: translateY(0) rotate(0) scale(1); }
+  100% { transform: translateY(0) rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #neko.go .taiyo { animation: none; }
 }

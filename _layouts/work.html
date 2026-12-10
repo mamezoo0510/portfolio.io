@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{%- assign yt = page.youtube | default: "" | replace: "watch?v=", "embed/" | replace: "youtu.be/", "www.youtube.com/embed/" -%}
+<div id="work-detail">
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.year }}</p>
+
+  <div class="media-box">
+    {%- if yt != "" %}
+    <div class="video">
+      <iframe src="{{ yt }}" title="{{ page.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    {%- endif %}
+    {%- for img in page.images %}
+    <img class="work-image" src="{{ img | relative_url }}" alt="" loading="lazy" />
+    {%- endfor %}
+    {%- if page.thumbnail %}
+    <img class="work-image" src="{{ page.thumbnail | relative_url }}" alt="" loading="lazy" />
+    {%- endif %}
+  </div>
+
+  <p>{% for c in page.credits %}{{ c | escape }}<br />{% endfor %}</p>
+  {{ content }}
+</div>
+
+<button id="back-btn" type="button" onclick="history.length > 1 ? history.back() : location.href='{{ '/gallery.html' | relative_url }}'">← 戻る</button>
